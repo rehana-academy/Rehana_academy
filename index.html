@@ -2899,7 +2899,7 @@ function setTrack(track){
 
 /* ================= certificate ================= */
 function showCertificate(out, name, score, total, stars, title){
-  var dateStr = new Date().toLocaleDateString("ar-EG", {year:"numeric", month:"long", day:"numeric"});
+  var dateStr = new Date().toLocaleDateString("en-GB", {year:"numeric", month:"long", day:"numeric"});
   var starStr = "";
   for(var i=0;i<3;i++) starStr += (i<stars ? "⭐" : "☆");
   out.innerHTML =
@@ -2908,7 +2908,7 @@ function showCertificate(out, name, score, total, stars, title){
     "<div class='cert-title'>🏆 شهادة تقدير 🏆</div>" +
     "<p>تُمنح هذه الشهادة للبطل / البطلة</p>" +
     "<div class='cert-name'>" + esc(name) + "</div>" +
-    "<p>لإتمامه بنجاح: " + esc(title) + "</p>" +
+    "<p>أحسنت يا بطل ⭐</p><p style='font-size:.95rem'>" + esc(title) + "</p>" +
     "<p>النتيجة: <span class='en'>" + score + " / " + total + "</span> &nbsp; " + starStr + "</p>" +
     "<p>مع <span class='en'>Miss Rehana</span> — <span class='en'>English " + gradeLabel() + "</span></p>" +
     "<p>" + dateStr + "</p>" +
@@ -2939,9 +2939,10 @@ function downloadCertificate(name, score, total, stars, title, dateStr){
   x.font = "800 88px sans-serif"; x.fillStyle = "#6d28d9";
   x.fillText(name, 700, 500);
   x.font = "700 42px sans-serif"; x.fillStyle = "#3b1d7a";
-  var certLine = "لإتمامه بنجاح: " + title;
+  x.fillText("أحسنت يا بطل ⭐", 700, 575);
+  var certLine = title;
   while(x.measureText(certLine).width > 1180 && parseInt(x.font) > 26){ x.font = "700 " + (parseInt(x.font)-2) + "px sans-serif"; }
-  x.fillText(certLine, 700, 590);
+  x.fillText(certLine, 700, 625);
   var starStr = ""; for(var i=0;i<stars;i++) starStr += "⭐";
   x.font = "800 52px sans-serif";
   x.fillText(score + " / " + total + "   " + starStr, 700, 680);
