@@ -2939,12 +2939,14 @@ function downloadCertificate(name, score, total, stars, title, dateStr){
   x.font = "800 88px sans-serif"; x.fillStyle = "#6d28d9";
   x.fillText(name, 700, 500);
   x.font = "700 42px sans-serif"; x.fillStyle = "#3b1d7a";
-  x.fillText("لإتمامه بنجاح: " + title, 700, 590);
+  var certLine = "لإتمامه بنجاح: " + title;
+  while(x.measureText(certLine).width > 1180 && parseInt(x.font) > 26){ x.font = "700 " + (parseInt(x.font)-2) + "px sans-serif"; }
+  x.fillText(certLine, 700, 590);
   var starStr = ""; for(var i=0;i<stars;i++) starStr += "⭐";
   x.font = "800 52px sans-serif";
   x.fillText(score + " / " + total + "   " + starStr, 700, 680);
   x.font = "700 40px sans-serif";
-  x.fillText("Miss Rehana — English " + gradeLabel() + " · 01028987794", 700, 770);
+  x.fillText("Miss Rehana — English " + gradeLabel(), 700, 770);
   x.fillText(dateStr, 700, 845);
   var a = document.createElement("a");
   a.download = "rehana-academy-certificate.png";
